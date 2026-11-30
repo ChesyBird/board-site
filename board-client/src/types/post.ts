@@ -10,3 +10,9 @@ export interface Post{
 
 // 검색 유형
 export type SearchType = 'title' | 'content' | 'writer';
+
+// 글쓰기, 수정 폼
+export interface PostForm{
+    title: string;
+    content: string;
+}

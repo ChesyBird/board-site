@@ -6,6 +6,8 @@ import PostDetail from "./pages/PostDetail"
 import Signup from "./pages/Signup"
 import AuthProvider from "./context/AuthProvider"
 import Login from "./pages/Login"
+import PrivateRoute from "./components/PrivateRoute"
+import PostWrite from "./pages/PostWrite"
 
 function App() {
 
@@ -21,6 +23,12 @@ function App() {
             <Route path="/posts/:id" element={<PostDetail />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/login" element={<Login />} />
+
+            {/* 로그인 필요 */}
+            <Route element={<PrivateRoute />}>
+              <Route path="/posts/new" element={<PostWrite />} />
+              <Route path="/posts/:id/edit" element={<PostWrite />} />
+            </Route>
           </Routes>
         </main>
       </BrowserRouter>
