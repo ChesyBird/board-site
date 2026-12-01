@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import type { Post } from "../types/post";
-import { getPost } from "../api/post";
+import { deletePost, getPost } from "../api/post";
 import { getErrorMessage } from "../api/api";
 import dayjs from "dayjs";
+import { useAuth } from "../context/AuthContext";
 
 
 const PostDetail = () => {
@@ -11,6 +12,9 @@ const PostDetail = () => {
     const { id } = useParams();                 // /posts/3 → "3"
     const [post, setPost] = useState<Post | null>(null);
     const [error, setError] = useState('');
+    const { username, isAdmin } = useAuth();
+    const navigate = useNavigate();
+    
 
     useEffect(() => {
     getPost(Number(id)) // 문자를 숫자형으로 변환
@@ -18,8 +22,21 @@ const PostDetail = () => {
       .catch(err => setError(getErrorMessage(err)));   // 없는 글 → "not found: 3"
     }, [id]);
 
+    const handleDelete = async () => {
+        if (!post || !confirm('정말 삭제할까요?')) return;
+        try {
+        await deletePost(post.id);
+        alert('삭제되었습니다.');
+        navigate('/posts', { replace: true });
+        } catch (err) {
+        alert(getErrorMessage(err));            // 403 "본인이 쓴 글만 …"
+        }
+    };
+
     if (error) return <p className="text-danger">{error}</p>;
     if (!post) return <p className="text-muted">불러오는 중…</p>;
+
+    const isWriter = username === post.writer;  // 본인 글인가?
 
     return(
         <div className="mx-auto" style={{ maxWidth: '640' }}>
@@ -34,8 +51,17 @@ const PostDetail = () => {
                 <p className="fs-5" style={{ whiteSpace: 'pre-line' }}>{post.content}</p>
             </section>
 
-            <Link to="/posts" className="btn btn-secondary btn-sm">목록</Link>
-            {/* 수정 · 삭제 버튼은 로그인을 만든 뒤 추가한다 */}
+            <Link to="/posts" className="btn btn-secondary btn-sm me-1">목록</Link>
+           
+            {isWriter && (
+                <>
+                    <Link to={`/posts/${post.id}/edit`} className="btn btn-primary btn-sm me-1">수정</Link>
+                </>
+            )}
+            {/* 삭제 : 본인 또는 관리자 */}
+            {(isWriter || isAdmin) && (
+                <button className="btn btn-danger btn-sm" onClick={handleDelete}>삭제</button>
+            )}
         </article>
         </div>
     )

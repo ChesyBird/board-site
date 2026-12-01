@@ -8,6 +8,8 @@ import AuthProvider from "./context/AuthProvider"
 import Login from "./pages/Login"
 import PrivateRoute from "./components/PrivateRoute"
 import PostWrite from "./pages/PostWrite"
+import AdminRoute from "./components/AdminRoute"
+import AdminDashboard from "./pages/AdminDashboard"
 
 function App() {
 
@@ -29,6 +31,12 @@ function App() {
               <Route path="/posts/new" element={<PostWrite />} />
               <Route path="/posts/:id/edit" element={<PostWrite />} />
             </Route>
+
+            {/* 관리자만 */}
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+            </Route>
+            
           </Routes>
         </main>
       </BrowserRouter>

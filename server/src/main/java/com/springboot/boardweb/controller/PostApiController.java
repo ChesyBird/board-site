@@ -56,7 +56,7 @@ public class PostApiController {
     // 글 삭제
     // HttpServletRequest request -> request.isUserInRole("ADMIN")
     @DeleteMapping("/{id}")
-    public ResponseEntity<PostResponse> deletePost(@PathVariable Long id,
+    public ResponseEntity<Void> deletePost(@PathVariable Long id,
                                                    Principal principal, // service의 String username 대신
                                                    HttpServletRequest request){
         postService.delete(id, principal.getName(), request.isUserInRole("ADMIN"));

@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const Header = () => {
-    const { username, isLoggedIn, logout } = useAuth();
+    const { username, isLoggedIn, logout, isAdmin } = useAuth();
     const navigate = useNavigate();
 
     const handleLogout = async () => {
@@ -17,6 +17,9 @@ const Header = () => {
             {isLoggedIn ? (
                 <>
                     <span>{username}님</span>
+                    {isAdmin && (
+                        <Link to="/admin" className="btn btn-outline-danger btn-sm">관리자</Link>
+                    )}
                     <button className="btn btn-outline-secondary btn-sm" onClick={handleLogout}>로그아웃</button>
                 </>
             ) : (

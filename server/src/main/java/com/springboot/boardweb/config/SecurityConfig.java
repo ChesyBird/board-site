@@ -35,7 +35,8 @@ public class SecurityConfig {
                     .requestMatchers("/api/auth/**", "/error").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/posts/**").permitAll()
                     .requestMatchers("/admin/**").hasRole("ADMIN")
-                    .anyRequest().authenticated()   // 나머지는 로그인 필요
+                    .requestMatchers("/api/**").authenticated() // API 로그인 필요
+                    .anyRequest().permitAll()   // CSS, JS, 글 목록 등 나머지 화면 : 누구나 허용
                 )
                 // 로그인 안했으면 로그인 화면 대신 401
                 .exceptionHandling(e -> e
